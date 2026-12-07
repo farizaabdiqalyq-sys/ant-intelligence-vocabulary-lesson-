@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Vocabulary: Ant Intelligence</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f2f7f4',
+                            100: '#e0ece4',
+                            200: '#c3d9cb',
+                            300: '#9abfa8',
+                            400: '#6e9e82',
+                            500: '#4c8164',
+                            600: '#39674e',
+                            700: '#2e523f',
+                            800: '#274234',
+                            900: '#20372c',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .definition-blur {
+            filter: blur(6px);
+            user-select: none;
+            transition: filter 0.25s ease;
+        }
+        .definition-blur:hover {
+            filter: blur(0px);
+        }
+        .card-transition {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-forest-200 selection:text-forest-900">
+
+    <!-- Top Sticky Header & Progress Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-forest-700 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i data-lucide="bug" class="w-5 h-5 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-forest-600 block">B1–B2 Academic Lexis</span>
+                        <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-tight">Key Vocabulary: Ant Intelligence</h1>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Pill -->
+                <div class="flex items-center gap-3 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200/80">
+                    <div class="text-xs font-medium text-slate-600">
+                        Practice Score: <span id="total-score-text" class="font-bold text-forest-700">0 / 18</span>
+                    </div>
+                    <div class="w-24 sm:w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="total-progress-bar" class="h-full bg-forest-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Navigation Tabs -->
+            <nav class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1 no-scrollbar" aria-label="Sections">
+                <a href="#vocab-deck" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-forest-50 text-forest-800 border border-forest-200 hover:bg-forest-100 whitespace-nowrap transition">
+                    📚 Study Deck (18)
+                </a>
+                <a href="#task-1" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+                    1. Matching
+                </a>
+                <a href="#task-2" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+                    2. Fill in the Gaps
+                </a>
+                <a href="#task-3" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+                    3. Paraphrasing
+                </a>
+                <a href="#task-4" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+                    4. Speaking & Writing
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+        <!-- Toast Notification Banner (Replaces alert) -->
+        <div id="toast-banner" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                <span id="toast-message">Copied to clipboard!</span>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: KEY VOCABULARY STUDY DECK                      -->
+        <!-- ========================================================= -->
+        <section id="vocab-deck" class="scroll-mt-32">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <!-- Header Banner -->
+                <div class="bg-gradient-to-r from-forest-800 to-forest-700 px-6 py-6 text-white">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-semibold mb-2">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Interactive Study Deck</span>
+                            </div>
+                            <h2 class="font-display text-2xl font-bold">Key Vocabulary: Ant Intelligence</h2>
+                            <p class="text-forest-100 text-sm mt-1 max-w-2xl">
+                                Tip: Hide the definitions and see if you can guess the meaning from the example sentence alone! Hover over any blurred definition to peek.
+                            </p>
+                        </div>
+
+                        <!-- Study Controls -->
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button id="toggle-defs-btn" onclick="toggleDefinitions()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-sm transition cursor-pointer">
+                                <i id="toggle-defs-icon" data-lucide="eye-off" class="w-4 h-4"></i>
+                                <span id="toggle-defs-text">Hide Definitions</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Bar -->
+                    <div class="mt-5 pt-4 border-t border-white/15 flex flex-col sm:flex-row gap-3">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-4 h-4 text-forest-200 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="vocab-search" oninput="renderVocabDeck()" placeholder="Search word, synonym, or meaning..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-forest-200 text-sm focus:outline-none focus:bg-white/20 focus:border-amber-300 transition">
+                        </div>
+                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                            <button onclick="setPosFilter('all')" data-pos="all" class="pos-filter-btn active px-3 py-2 rounded-xl text-xs font-semibold bg-white text-forest-900 transition cursor-pointer">All (18)</button>
+                            <button onclick="setPosFilter('n.')" data-pos="n." class="pos-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">Nouns</button>
+                            <button onclick="setPosFilter('v.')" data-pos="v." class="pos-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">Verbs</button>
+                            <button onclick="setPosFilter('adj.')" data-pos="adj." class="pos-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">Adjectives</button>
+                            <button onclick="setPosFilter('other')" data-pos="other" class="pos-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer">Adv / Conj</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div id="vocab-grid" class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50/70">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TASK 1: MATCH WORDS WITH DEFINITIONS                      -->
+        <!-- ========================================================= -->
+        <section id="task-1" class="scroll-mt-32">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Task 1 • Meaning Recognition</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Match the Words with Their Definitions</h2>
+                        <p class="text-slate-600 text-sm mt-1">Select the matching definition (A–F) for each target vocabulary word.</p>
+                    </div>
+                    <div id="task1-score-badge" class="hidden px-3.5 py-1.5 rounded-xl text-sm font-bold bg-forest-50 text-forest-800 border border-forest-200 self-start sm:self-center">
+                        Score: 0 / 6
+                    </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left Column: Words + Select Dropdowns -->
+                    <div id="task1-questions" class="lg:col-span-7 space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Right Column: Definition Reference Card -->
+                    <div class="lg:col-span-5 bg-forest-50/70 rounded-xl p-5 border border-forest-200/80">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-forest-800 mb-3 flex items-center gap-1.5">
+                            <i data-lucide="list-checks" class="w-4 h-4 text-forest-600"></i>
+                            <span>Definitions Bank</span>
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-700" id="task1-definitions-list">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask1()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Check Answers</span>
+                    </button>
+                    <button onclick="resetTask1()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TASK 2: FILL IN THE GAPS                                  -->
+        <!-- ========================================================= -->
+        <section id="task-2" class="scroll-mt-32">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Task 2 • Contextual Usage</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Fill in the Gaps</h2>
+                        <p class="text-slate-600 text-sm mt-1">Type the correct word into each gap, or click a blank and select a word from the Word Bank.</p>
+                    </div>
+                    <div id="task2-score-badge" class="hidden px-3.5 py-1.5 rounded-xl text-sm font-bold bg-forest-50 text-forest-800 border border-forest-200 self-start sm:self-center">
+                        Score: 0 / 8
+                    </div>
+                </div>
+
+                <!-- Interactive Word Bank -->
+                <div class="mt-5 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+                            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i>
+                            <span>Clickable Word Bank</span>
+                        </span>
+                        <span class="text-xs text-amber-700">Tip: Click any blank first, then click a word</span>
+                    </div>
+                    <div id="task2-wordbank" class="flex flex-wrap gap-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Gap-Fill Sentences -->
+                <div id="task2-sentences" class="mt-6 space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask2()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Check Answers</span>
+                    </button>
+                    <button onclick="toggleTask2Hints()" id="task2-hint-btn" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-medium text-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                        <span>Show Hints</span>
+                    </button>
+                    <button onclick="resetTask2()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TASK 3: PARAPHRASING (SYNONYMS IN CONTEXT)                -->
+        <!-- ========================================================= -->
+        <section id="task-3" class="scroll-mt-32">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Task 3 • Lexical Precision</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Paraphrasing (Synonyms in Context)</h2>
+                        <p class="text-slate-600 text-sm mt-1">Replace the words in <strong>bold</strong> with the exact synonym from your vocabulary list using the first-letter clue.</p>
+                    </div>
+                    <div id="task3-score-badge" class="hidden px-3.5 py-1.5 rounded-xl text-sm font-bold bg-forest-50 text-forest-800 border border-forest-200 self-start sm:self-center">
+                        Score: 0 / 4
+                    </div>
+                </div>
+
+                <div id="task3-sentences" class="mt-6 space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <button onclick="checkTask3()" class="px-5 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Check Answers</span>
+                    </button>
+                    <button onclick="resetTask3()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition cursor-pointer inline-flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TASK 4: SHORT SPEAKING & WRITING                          -->
+        <!-- ========================================================= -->
+        <section id="task-4" class="scroll-mt-32">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- 4A: Short Speaking Studio -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Task 4A • Productive Fluency</span>
+                        <h2 class="font-display text-xl font-bold text-slate-900 mt-0.5 flex items-center gap-2">
+                            <span>Short Speaking (1–2 mins)</span>
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">Answer both prompts aloud. Aim to include at least <strong>4–5 target words</strong> from the checklist below.</p>
+
+                        <!-- Prompts -->
+                        <div class="mt-5 space-y-3">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-xs font-bold text-forest-700 uppercase">Prompt 1</span>
+                                <p class="text-sm text-slate-800 mt-1 leading-relaxed">
+                                    Why do you think scientists study animal <strong class="text-forest-800 bg-forest-100 px-1.5 py-0.5 rounded">cognition</strong>? What can humans learn from insects like ants?
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-xs font-bold text-forest-700 uppercase">Prompt 2</span>
+                                <p class="text-sm text-slate-800 mt-1 leading-relaxed">
+                                    Which human systems (such as transport, farming, or communication) work similarly to an ant colony? Try to include words like <strong class="text-forest-800 bg-forest-100 px-1.5 py-0.5 rounded">navigate</strong>, <strong class="text-forest-800 bg-forest-100 px-1.5 py-0.5 rounded">mobilise</strong>, <strong class="text-forest-800 bg-forest-100 px-1.5 py-0.5 rounded">sustainable</strong>, or <strong class="text-forest-800 bg-forest-100 px-1.5 py-0.5 rounded">transmission</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Speaking Checklist -->
+                        <div class="mt-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Speaking Word Checklist</span>
+                                <span id="speaking-checked-count" class="text-xs font-semibold text-forest-700">0 / 8 used</span>
+                            </div>
+                            <div id="speaking-checklist" class="flex flex-wrap gap-1.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Built-in 2-Minute Countdown Timer -->
+                    <div class="mt-6 pt-5 border-t border-slate-100">
+                        <div class="bg-forest-900 text-white rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-forest-300 font-semibold block">2-Minute Timer</span>
+                                <span id="timer-display" class="font-display text-3xl font-extrabold tracking-tight text-amber-300">02:00</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="timer-start-btn" onclick="toggleTimer()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                                    <i id="timer-icon" data-lucide="play" class="w-3.5 h-3.5"></i>
+                                    <span id="timer-btn-text">Start</span>
+                                </button>
+                                <button onclick="resetTimer()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer" title="Reset Timer">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4B: Short Writing Studio -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Task 4B • Academic Paragraph</span>
+                                <h2 class="font-display text-xl font-bold text-slate-900 mt-0.5">Short Writing (100–130 words)</h2>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-200 text-xs font-semibold">
+                                Topic: "The Secret Success of Ant Colonies"
+                            </span>
+                        </div>
+                        <p class="text-slate-600 text-sm mt-2">
+                            Describe how ants survive, communicate, and build their colonies. Use at least <strong>6 target words</strong> from the vocabulary deck (e.g., <em>intricately, elaborate, cultivate, secrete, outstrip, albeit, landmark, encode</em>).
+                        </p>
+
+                        <!-- Live Metrics Bar -->
+                        <div class="mt-4 grid grid-cols-2 gap-3">
+                            <div id="word-count-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
+                                <span class="text-xs font-medium text-slate-500 block">Word Count (Target: 100–130)</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="live-word-count" class="font-display text-xl font-bold text-slate-900">0</span>
+                                    <span id="word-count-status" class="text-xs font-semibold text-slate-500">words</span>
+                                </div>
+                            </div>
+
+                            <div id="vocab-used-box" class="p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
+                                <span class="text-xs font-medium text-slate-500 block">Target Vocabulary Used (Min: 6)</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="live-vocab-count" class="font-display text-xl font-bold text-forest-700">0</span>
+                                    <span class="text-xs font-semibold text-slate-500">unique target words</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Writing Textarea -->
+                        <div class="mt-4">
+                            <textarea id="writing-input" oninput="analyzeWriting()" rows="7" placeholder="Start writing your paragraph about ant intelligence here... As you type target words (including forms like cultivated, secreted, outstripped), they will be automatically detected below!" class="w-full p-4 rounded-xl border border-slate-300 focus:border-forest-600 focus:ring-2 focus:ring-forest-500/20 text-sm text-slate-800 leading-relaxed resize-y transition"></textarea>
+                        </div>
+
+                        <!-- Live Detected Vocabulary Chips -->
+                        <div class="mt-3">
+                            <span class="text-xs font-semibold text-slate-500 block mb-1.5">Detected Target Vocabulary:</span>
+                            <div id="detected-words-container" class="flex flex-wrap gap-1.5 min-h-[28px]">
+                                <span class="text-xs text-slate-400 italic">No target words detected yet...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Writing Actions -->
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="copyWritingText()" class="px-4 py-2.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer inline-flex items-center gap-2">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Copy Text</span>
+                        </button>
+                        <button onclick="clearWritingText()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-medium text-sm transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-8 border-t border-slate-200 text-center text-xs text-slate-500">
+        Key Vocabulary: Ant Intelligence • Interactive B1/B2 English Practice Module
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. VOCABULARY DATA (All 18 Words)
+        // ==========================================
+        const VOCABULARY = [
+            {
+                word: "cognition",
+                pos: "n.",
+                definition: "the mental process of gaining knowledge and understanding through thought and experience",
+                synonyms: ["thinking", "intelligence", "mental ability"],
+                example: "Scientists are studying cognition in dolphins to understand how they solve problems.",
+                stems: ["cognition", "cognitive"]
+            },
+            {
+                word: "scrutiny",
+                pos: "n.",
+                definition: "careful and detailed examination or observation",
+                synonyms: ["examination", "investigation", "analysis"],
+                example: "The company's financial records were under close scrutiny after the scandal.",
+                stems: ["scrutiny", "scrutinise", "scrutinize", "scrutinised", "scrutinized"]
+            },
+            {
+                word: "repel",
+                pos: "v.",
+                definition: "to drive away or force back an attack or attacker",
+                synonyms: ["drive away", "push back", "defend against"],
+                example: "The army was able to repel the enemy attack at the border.",
+                stems: ["repel", "repels", "repelled", "repelling"]
+            },
+            {
+                word: "propagate",
+                pos: "v.",
+                definition: "to spread or promote an idea, belief, or information widely",
+                synonyms: ["spread", "promote", "circulate"],
+                example: "Social media is often used to propagate both news and misinformation.",
+                stems: ["propagate", "propagates", "propagated", "propagating", "propagation"]
+            },
+            {
+                word: "transmission",
+                pos: "n.",
+                definition: "the process of passing something from one person or place to another",
+                synonyms: ["transfer", "passing on", "communication"],
+                example: "The transmission of traditional skills from parents to children is important in many cultures.",
+                stems: ["transmission", "transmissions", "transmit", "transmits", "transmitted"]
+            },
+            {
+                word: "encode",
+                pos: "v.",
+                definition: "to store or represent information in a particular format or system",
+                synonyms: ["store", "programme", "record"],
+                example: "Genetic information is encoded in DNA and passed from parent to child.",
+                stems: ["encode", "encodes", "encoded", "encoding"]
+            },
+            {
+                word: "sustainable",
+                pos: "adj.",
+                definition: "able to continue for a long time without damaging the environment or using up resources",
+                synonyms: ["eco-friendly", "long-lasting", "responsible"],
+                example: "We need to develop sustainable farming methods to protect the planet.",
+                stems: ["sustainable", "sustainably", "sustainability"]
+            },
+            {
+                word: "cultivate",
+                pos: "v.",
+                definition: "to grow and care for plants or crops; to develop something through effort",
+                synonyms: ["grow", "farm", "raise"],
+                example: "Farmers in this region cultivate rice in flooded fields.",
+                stems: ["cultivate", "cultivates", "cultivated", "cultivating", "cultivation"]
+            },
+            {
+                word: "secrete",
+                pos: "v.",
+                definition: "to produce and release a liquid substance from a gland or cell",
+                synonyms: ["release", "produce", "discharge"],
+                example: "Some plants secrete a sticky liquid to trap insects.",
+                stems: ["secrete", "secretes", "secreted", "secreting", "secretion"]
+            },
+            {
+                word: "domesticate",
+                pos: "v.",
+                definition: "to tame a wild animal or plant and adapt it to live with or be used by humans",
+                synonyms: ["tame", "breed", "adapt"],
+                example: "Humans began to domesticate animals such as dogs and cattle thousands of years ago.",
+                stems: ["domesticate", "domesticates", "domesticated", "domesticating", "domestication"]
+            },
+            {
+                word: "diverse",
+                pos: "adj.",
+                definition: "showing a great deal of variety; very different from each other",
+                synonyms: ["varied", "wide-ranging", "different"],
+                example: "The city has a diverse population with people from many different countries.",
+                stems: ["diverse", "diversely", "diversity"]
+            },
+            {
+                word: "intricately",
+                pos: "adv.",
+                definition: "in a very detailed and complicated way",
+                synonyms: ["elaborately", "carefully", "complexly"],
+                example: "The jewellery was intricately designed with tiny patterns and symbols.",
+                stems: ["intricately", "intricate", "intricacy"]
+            },
+            {
+                word: "navigate",
+                pos: "v.",
+                definition: "to find your way through a place or situation",
+                synonyms: ["find the way", "travel", "guide oneself"],
+                example: "Sailors used the stars to navigate across the ocean before modern technology.",
+                stems: ["navigate", "navigates", "navigated", "navigating", "navigation"]
+            },
+            {
+                word: "landmark",
+                pos: "n.",
+                definition: "an object or feature of an area that is easily recognised and used for finding direction",
+                synonyms: ["marker", "reference point", "sign"],
+                example: "The old clock tower is a useful landmark for visitors to the town.",
+                stems: ["landmark", "landmarks"]
+            },
+            {
+                word: "mobilise",
+                pos: "v.",
+                definition: "to organise people or resources and prepare them for action",
+                synonyms: ["organise", "gather", "prepare"],
+                example: "The government mobilised emergency services after the earthquake.",
+                stems: ["mobilise", "mobilize", "mobilises", "mobilizes", "mobilised", "mobilized", "mobilising", "mobilizing"]
+            },
+            {
+                word: "elaborate",
+                pos: "adj.",
+                definition: "involving many carefully arranged parts; very detailed and complex",
+                synonyms: ["detailed", "complex", "thorough"],
+                example: "The scientists took elaborate precautions to ensure the experiment was accurate.",
+                stems: ["elaborate", "elaborately", "elaborated"]
+            },
+            {
+                word: "outstrip",
+                pos: "v.",
+                definition: "to be greater than or go beyond something in amount, quality or degree",
+                synonyms: ["surpass", "exceed", "go beyond"],
+                example: "Demand for the new product quickly outstripped supply.",
+                stems: ["outstrip", "outstrips", "outstripped", "outstripping"]
+            },
+            {
+                word: "albeit",
+                pos: "conj.",
+                definition: "even though; although (used to add a fact that slightly changes what you have said)",
+                synonyms: ["although", "even though", "even if"],
+                example: "The experiment was a success, albeit a costly one.",
+                stems: ["albeit"]
+            }
+        ];
+
+        // ==========================================
+        // 2. EXERCISE DATA
+        // ==========================================
+        const TASK1_ITEMS = [
+            { id: 1, word: "cognition", answer: "C" },
+            { id: 2, word: "scrutiny", answer: "E" },
+            { id: 3, word: "secrete", answer: "A" },
+            { id: 4, word: "outstrip", answer: "D" },
+            { id: 5, word: "albeit", answer: "B" },
+            { id: 6, word: "mobilise", answer: "F" }
+        ];
+
+        const TASK1_DEFINITIONS = [
+            { letter: "A", text: "to produce and release a liquid substance from a gland or cell" },
+            { letter: "B", text: "even though; although" },
+            { letter: "C", text: "the mental process of gaining knowledge and understanding" },
+            { letter: "D", text: "to be greater than or go beyond something in amount or quality" },
+            { letter: "E", text: "careful and detailed examination or observation" },
+            { letter: "F", text: "to organise people or resources and prepare them for action" }
+        ];
+
+        const TASK2_WORDBANK = [
+            "propagate", "landmark", "sustainable", "encode",
+            "repel", "cultivate", "intricately", "domesticate"
+        ];
+
+        const TASK2_ITEMS = [
+            {
+                id: 1,
+                before: "Leafcutter ants do not eat leaves directly; instead, they use them to",
+                after: "a special fungus inside their nests.",
+                answer: "cultivate",
+                hint: "verb: to grow and care for plants or crops"
+            },
+            {
+                id: 2,
+                before: "Insects often use a tall tree or a large rock as a visual",
+                after: "to find their way back home.",
+                answer: "landmark",
+                hint: "noun: an easily recognised object used for finding direction"
+            },
+            {
+                id: 3,
+                before: "Ants",
+                after: "chemical signals in pheromones to warn the colony about danger.",
+                answer: "encode",
+                hint: "verb: to store or represent information in a particular format"
+            },
+            {
+                id: 4,
+                before: "Soldier ants stand at the entrance of the nest to",
+                after: "attacks from rival colonies.",
+                answer: "repel",
+                hint: "verb: to drive away or force back an attack"
+            },
+            {
+                id: 5,
+                before: "Modern agriculture is trying to become more",
+                after: "so that it does not harm the environment.",
+                answer: "sustainable",
+                hint: "adjective: eco-friendly and able to continue without damaging nature"
+            },
+            {
+                id: 6,
+                before: "The underground tunnels of an ant colony are",
+                after: "designed with separate chambers for food and larvae.",
+                answer: "intricately",
+                hint: "adverb: in a very detailed and complicated way"
+            },
+            {
+                id: 7,
+                before: "Scientists believe that ants began to",
+                after: "aphids millions of years ago, protecting them in exchange for sweet liquid.",
+                answer: "domesticate",
+                hint: "verb: to tame another species and adapt it for mutual use"
+            },
+            {
+                id: 8,
+                before: "Social insects can quickly",
+                after: "information about a new food source throughout the entire group.",
+                answer: "propagate",
+                hint: "verb: to spread or circulate information widely"
+            }
+        ];
+
+        const TASK3_ITEMS = [
+            {
+                id: 1,
+                before: "The researchers created a very",
+                bold: "detailed and complex",
+                clue: "e__________",
+                after: "map of the underground tunnels.",
+                answer: "elaborate"
+            },
+            {
+                id: 2,
+                before: "The city has a",
+                bold: "varied",
+                clue: "d__________",
+                after: "ecosystem with hundreds of insect species.",
+                answer: "diverse"
+            },
+            {
+                id: 3,
+                before: "Migrating birds use the Earth's magnetic field to",
+                bold: "find their way",
+                clue: "n__________",
+                after: "across continents.",
+                answer: "navigate"
+            },
+            {
+                id: 4,
+                before: "The",
+                bold: "passing on",
+                clue: "t__________",
+                after: "of knowledge from older workers to younger ones helps the colony survive.",
+                answer: "transmission"
+            }
+        ];
+
+        const SPEAKING_WORDS = [
+            "cognition", "navigate", "mobilise", "sustainable",
+            "transmission", "propagate", "landmark", "elaborate"
+        ];
+
+        // ==========================================
+        // 3. STATE MANAGEMENT
+        // ==========================================
+        let definitionsHidden = false;
+        let currentPosFilter = 'all';
+        let activeGapInputId = 't2-input-1';
+        let task2HintsVisible = false;
+        let scores = { task1: 0, task2: 0, task3: 0 };
+
+        // Timer state
+        let timerSeconds = 120;
+        let timerInterval = null;
+        let timerRunning = false;
+
+        // ==========================================
+        // 4. RENDER STUDY DECK
+        // ==========================================
+        function highlightWordInExample(sentence, stems) {
+            const pattern = new RegExp(`\\b(${stems.join('|')})\\b`, 'gi');
+            return sentence.replace(pattern, '<span class="font-semibold text-forest-800 bg-forest-100/90 px-1.5 py-0.5 rounded">$1</span>');
+        }
+
+        function setPosFilter(pos) {
+            currentPosFilter = pos;
+            document.querySelectorAll('.pos-filter-btn').forEach(btn => {
+                if (btn.dataset.pos === pos) {
+                    btn.className = "pos-filter-btn active px-3 py-2 rounded-xl text-xs font-semibold bg-white text-forest-900 transition cursor-pointer shadow-sm";
+                } else {
+                    btn.className = "pos-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white hover:bg-white/20 transition cursor-pointer";
+                }
+            });
+            renderVocabDeck();
+        }
+
+        function toggleDefinitions() {
+            definitionsHidden = !definitionsHidden;
+            const btnText = document.getElementById('toggle-defs-text');
+            const btnIcon = document.getElementById('toggle-defs-icon');
+            btnText.textContent = definitionsHidden ? "Show Definitions" : "Hide Definitions";
+            btnIcon.setAttribute('data-lucide', definitionsHidden ? 'eye' : 'eye-off');
+            lucide.createIcons();
+            renderVocabDeck();
+        }
+
+        function renderVocabDeck() {
+            const query = document.getElementById('vocab-search').value.trim().toLowerCase();
+            const grid = document.getElementById('vocab-grid');
+
+            const filtered = VOCABULARY.filter(item => {
+                const matchesPos = currentPosFilter === 'all' ||
+                    (currentPosFilter === 'other' && (item.pos === 'adv.' || item.pos === 'conj.')) ||
+                    item.pos === currentPosFilter;
+
+                const matchesQuery = !query ||
+                    item.word.toLowerCase().includes(query) ||
+                    item.definition.toLowerCase().includes(query) ||
+                    item.synonyms.some(s => s.toLowerCase().includes(query));
+
+                return matchesPos && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-10 text-center text-slate-500">
+                        <p class="text-sm font-medium">No vocabulary words match your search filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <div class="bg-white rounded-xl border border-slate-200/90 p-5 shadow-xs hover:shadow-md hover:border-forest-300 card-transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-display text-lg font-bold text-slate-900">${item.word}</h3>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200/70">${item.pos}</span>
+                        </div>
+
+                        <!-- Definition (supports blur toggle) -->
+                        <div class="mt-2.5">
+                            <p class="text-sm text-slate-700 leading-relaxed ${definitionsHidden ? 'definition-blur bg-slate-100 rounded-lg p-1.5 cursor-help' : ''}" title="${definitionsHidden ? 'Hover to reveal definition' : ''}">
+                                ${item.definition}
+                            </p>
+                        </div>
+
+                        <!-- B1/B2 Synonyms -->
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                            ${item.synonyms.map(syn => `
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+                                    ${syn}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Example Sentence -->
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        <p class="text-xs text-slate-600 italic leading-relaxed">
+                            "${highlightWordInExample(item.example, item.stems)}"
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 5. TASK 1: MATCHING LOGIC
+        // ==========================================
+        function renderTask1() {
+            const qContainer = document.getElementById('task1-questions');
+            const dContainer = document.getElementById('task1-definitions-list');
+
+            dContainer.innerHTML = TASK1_DEFINITIONS.map(def => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-md bg-forest-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${def.letter}</span>
+                    <span class="leading-snug">${def.text}</span>
+                </li>
+            `).join('');
+
+            qContainer.innerHTML = TASK1_ITEMS.map(item => `
+                <div id="t1-row-${item.id}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
+                    <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">${item.id}</span>
+                        <span class="font-display font-bold text-slate-900 text-base">${item.word}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="t1-select-${item.id}" class="w-full sm:w-64 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:border-forest-600 cursor-pointer">
+                            <option value="">-- Choose definition --</option>
+                            ${TASK1_DEFINITIONS.map(d => `<option value="${d.letter}">${d.letter}. ${d.text.substring(0, 36)}...</option>`).join('')}
+                        </select>
+                        <span id="t1-icon-${item.id}" class="w-5 h-5 flex items-center justify-center shrink-0"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkTask1() {
+            let correctCount = 0;
+            TASK1_ITEMS.forEach(item => {
+                const select = document.getElementById(`t1-select-${item.id}`);
+                const row = document.getElementById(`t1-row-${item.id}`);
+                const icon = document.getElementById(`t1-icon-${item.id}`);
+                const val = select.value;
+
+                if (val === item.answer) {
+                    correctCount++;
+                    row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 transition-colors";
+                    icon.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>`;
+                } else {
+                    row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-rose-50 border border-rose-300 transition-colors";
+                    icon.innerHTML = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>`;
+                }
+            });
+
+            scores.task1 = correctCount;
+            const badge = document.getElementById('task1-score-badge');
+            badge.textContent = `Score: ${correctCount} / 6`;
+            badge.classList.remove('hidden');
+            updateTotalScore();
+            lucide.createIcons();
+        }
+
+        function resetTask1() {
+            scores.task1 = 0;
+            document.getElementById('task1-score-badge').classList.add('hidden');
+            renderTask1();
+            updateTotalScore();
+        }
+
+        // ==========================================
+        // 6. TASK 2: FILL IN THE GAPS LOGIC
+        // ==========================================
+        function renderTask2() {
+            const bankContainer = document.getElementById('task2-wordbank');
+            bankContainer.innerHTML = TASK2_WORDBANK.map(word => `
+                <button type="button" onclick="insertWordIntoActiveGap('${word}')" id="wb-btn-${word}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-200/70 text-slate-800 font-semibold text-xs sm:text-sm border border-amber-300 shadow-2xs transition cursor-pointer">
+                    ${word}
+                </button>
+            `).join('');
+
+            const sentencesContainer = document.getElementById('task2-sentences');
+            sentencesContainer.innerHTML = TASK2_ITEMS.map(item => `
+                <div id="t2-row-${item.id}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+                        <div class="text-sm sm:text-base text-slate-800 leading-loose flex-1">
+                            <span>${item.before}</span>
+                            <input type="text" id="t2-input-${item.id}" onfocus="activeGapInputId = 't2-input-${item.id}'" oninput="updateWordBankUsedState()" autocomplete="off" spellcheck="false" placeholder="..." class="mx-1.5 px-3 py-1 w-36 sm:w-40 rounded-lg border-b-2 border-slate-400 bg-white text-center font-semibold text-forest-800 focus:outline-none focus:border-forest-600 focus:bg-forest-50/40 transition">
+                            <span>${item.after}</span>
+                            <span id="t2-feedback-${item.id}" class="inline-block ml-2 text-xs font-bold"></span>
+                        </div>
+                    </div>
+                    <div id="t2-hint-${item.id}" class="${task2HintsVisible ? '' : 'hidden'} mt-2 ml-9 text-xs text-amber-800 bg-amber-100/70 px-2.5 py-1 rounded-md inline-block">
+                        💡 Hint: ${item.hint}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function insertWordIntoActiveGap(word) {
+            const input = document.getElementById(activeGapInputId);
+            if (input) {
+                input.value = word;
+                updateWordBankUsedState();
+                // Automatically advance focus to next empty gap if available
+                const currentNum = parseInt(activeGapInputId.replace('t2-input-', ''), 10);
+                for (let i = 1; i <= TASK2_ITEMS.length; i++) {
+                    const nextNum = ((currentNum + i - 1) % TASK2_ITEMS.length) + 1;
+                    const candidate = document.getElementById(`t2-input-${nextNum}`);
+                    if (candidate && !candidate.value.trim()) {
+                        activeGapInputId = `t2-input-${nextNum}`;
+                        candidate.focus();
+                        break;
+                    }
+                }
+            }
+        }
+
+        function updateWordBankUsedState() {
+            const usedWords = new Set();
+            TASK2_ITEMS.forEach(item => {
+                const val = document.getElementById(`t2-input-${item.id}`).value.trim().toLowerCase();
+                if (val) usedWords.add(val);
+            });
+
+            TASK2_WORDBANK.forEach(word => {
+                const btn = document.getElementById(`wb-btn-${word}`);
+                if (usedWords.has(word.toLowerCase())) {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-slate-100 text-slate-400 line-through font-medium text-xs sm:text-sm border border-slate-200 transition cursor-pointer";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-white hover:bg-amber-200/70 text-slate-800 font-semibold text-xs sm:text-sm border border-amber-300 shadow-2xs transition cursor-pointer";
+                }
+            });
+        }
+
+        function toggleTask2Hints() {
+            task2HintsVisible = !task2HintsVisible;
+            const btn = document.getElementById('task2-hint-btn');
+            btn.querySelector('span').textContent = task2HintsVisible ? "Hide Hints" : "Show Hints";
+            TASK2_ITEMS.forEach(item => {
+                const hintEl = document.getElementById(`t2-hint-${item.id}`);
+                if (task2HintsVisible) hintEl.classList.remove('hidden');
+                else hintEl.classList.add('hidden');
+            });
+        }
+
+        function checkTask2() {
+            let correctCount = 0;
+            TASK2_ITEMS.forEach(item => {
+                const input = document.getElementById(`t2-input-${item.id}`);
+                const row = document.getElementById(`t2-row-${item.id}`);
+                const feedback = document.getElementById(`t2-feedback-${item.id}`);
+                const userVal = input.value.trim().toLowerCase();
+
+                if (userVal === item.answer) {
+                    correctCount++;
+                    row.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-300 transition-colors";
+                    input.className = "mx-1.5 px-3 py-1 w-36 sm:w-40 rounded-lg border-2 border-emerald-500 bg-white text-center font-bold text-emerald-800 focus:outline-none";
+                    feedback.innerHTML = `<span class="text-emerald-700">✓ Correct</span>`;
+                } else {
+                    row.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 transition-colors";
+                    input.className = "mx-1.5 px-3 py-1 w-36 sm:w-40 rounded-lg border-2 border-rose-400 bg-white text-center font-bold text-rose-800 focus:outline-none";
+                    feedback.innerHTML = `<span class="text-rose-700">✗ Answer: ${item.answer}</span>`;
+                }
+            });
+
+            scores.task2 = correctCount;
+            const badge = document.getElementById('task2-score-badge');
+            badge.textContent = `Score: ${correctCount} / 8`;
+            badge.classList.remove('hidden');
+            updateTotalScore();
+        }
+
+        function resetTask2() {
+            scores.task2 = 0;
+            activeGapInputId = 't2-input-1';
+            document.getElementById('task2-score-badge').classList.add('hidden');
+            renderTask2();
+            updateTotalScore();
+        }
+
+        // ==========================================
+        // 7. TASK 3: PARAPHRASING LOGIC
+        // ==========================================
+        function renderTask3() {
+            const container = document.getElementById('task3-sentences');
+            container.innerHTML = TASK3_ITEMS.map(item => `
+                <div id="t3-row-${item.id}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+                        <div class="text-sm sm:text-base text-slate-800 leading-loose flex-1">
+                            <span>${item.before}</span>
+                            <strong class="text-slate-950 bg-amber-100 px-1.5 py-0.5 rounded">${item.bold}</strong>
+                            <input type="text" id="t3-input-${item.id}" autocomplete="off" spellcheck="false" placeholder="${item.clue}" class="mx-1.5 px-3 py-1 w-36 sm:w-44 rounded-lg border-b-2 border-slate-400 bg-white text-center font-semibold text-forest-800 placeholder-slate-400 focus:outline-none focus:border-forest-600 transition">
+                            <span>${item.after}</span>
+                            <span id="t3-feedback-${item.id}" class="inline-block ml-2 text-xs font-bold"></span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function checkTask3() {
+            let correctCount = 0;
+            TASK3_ITEMS.forEach(item => {
+                const input = document.getElementById(`t3-input-${item.id}`);
+                const row = document.getElementById(`t3-row-${item.id}`);
+                const feedback = document.getElementById(`t3-feedback-${item.id}`);
+                const userVal = input.value.trim().toLowerCase();
+
+                if (userVal === item.answer) {
+                    correctCount++;
+                    row.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-300 transition-colors";
+                    input.className = "mx-1.5 px-3 py-1 w-36 sm:w-44 rounded-lg border-2 border-emerald-500 bg-white text-center font-bold text-emerald-800 focus:outline-none";
+                    feedback.innerHTML = `<span class="text-emerald-700">✓ Correct</span>`;
+                } else {
+                    row.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 transition-colors";
+                    input.className = "mx-1.5 px-3 py-1 w-36 sm:w-44 rounded-lg border-2 border-rose-400 bg-white text-center font-bold text-rose-800 focus:outline-none";
+                    feedback.innerHTML = `<span class="text-rose-700">✗ Answer: ${item.answer}</span>`;
+                }
+            });
+
+            scores.task3 = correctCount;
+            const badge = document.getElementById('task3-score-badge');
+            badge.textContent = `Score: ${correctCount} / 4`;
+            badge.classList.remove('hidden');
+            updateTotalScore();
+        }
+
+        function resetTask3() {
+            scores.task3 = 0;
+            document.getElementById('task3-score-badge').classList.add('hidden');
+            renderTask3();
+            updateTotalScore();
+        }
+
+        // ==========================================
+        // 8. OVERALL PROGRESS TRACKER
+        // ==========================================
+        function updateTotalScore() {
+            const total = scores.task1 + scores.task2 + scores.task3;
+            const max = 18; // 6 + 8 + 4
+            const pct = Math.round((total / max) * 100);
+            document.getElementById('total-score-text').textContent = `${total} / ${max}`;
+            document.getElementById('total-progress-bar').style.width = `${pct}%`;
+        }
+
+        // ==========================================
+        // 9. TASK 4A: SPEAKING CHECKLIST & TIMER
+        // ==========================================
+        function renderSpeakingChecklist() {
+            const container = document.getElementById('speaking-checklist');
+            container.innerHTML = SPEAKING_WORDS.map(word => `
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-forest-50 border border-slate-200 cursor-pointer text-xs font-medium text-slate-700 select-none transition">
+                    <input type="checkbox" onchange="updateSpeakingCount()" class="speaking-cb rounded text-forest-700 focus:ring-forest-500">
+                    <span>${word}</span>
+                </label>
+            `).join('');
+        }
+
+        function updateSpeakingCount() {
+            const checked = document.querySelectorAll('.speaking-cb:checked').length;
+            document.getElementById('speaking-checked-count').textContent = `${checked} / ${SPEAKING_WORDS.length} used`;
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const secs = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btnText = document.getElementById('timer-btn-text');
+            const btnIcon = document.getElementById('timer-icon');
+
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btnText.textContent = "Resume";
+                btnIcon.setAttribute('data-lucide', 'play');
+            } else {
+                if (timerSeconds <= 0) timerSeconds = 120;
+                timerRunning = true;
+                btnText.textContent = "Pause";
+                btnIcon.setAttribute('data-lucide', 'pause');
+                timerInterval = setInterval(() => {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btnText.textContent = "Start";
+                        btnIcon.setAttribute('data-lucide', 'play');
+                        lucide.createIcons();
+                        showToast("Time's up! Great speaking practice.");
+                    }
+                }, 1000);
+            }
+            lucide.createIcons();
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = 120;
+            updateTimerDisplay();
+            document.getElementById('timer-btn-text').textContent = "Start";
+            document.getElementById('timer-icon').setAttribute('data-lucide', 'play');
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 10. TASK 4B: LIVE WRITING ANALYZER
+        // ==========================================
+        function analyzeWriting() {
+            const text = document.getElementById('writing-input').value;
+            const words = text.trim() ? text.trim().split(/\s+/) : [];
+            const wordCount = words.length;
+
+            // Update Word Count UI
+            const countEl = document.getElementById('live-word-count');
+            const statusEl = document.getElementById('word-count-status');
+            const boxEl = document.getElementById('word-count-box');
+            countEl.textContent = wordCount;
+
+            if (wordCount >= 100 && wordCount <= 130) {
+                boxEl.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-300 transition-colors";
+                countEl.className = "font-display text-xl font-bold text-emerald-800";
+                statusEl.textContent = "✓ Ideal length!";
+                statusEl.className = "text-xs font-bold text-emerald-700";
+            } else if (wordCount > 130) {
+                boxEl.className = "p-3 rounded-xl bg-amber-50 border border-amber-300 transition-colors";
+                countEl.className = "font-display text-xl font-bold text-amber-800";
+                statusEl.textContent = "Slightly over 130";
+                statusEl.className = "text-xs font-semibold text-amber-700";
+            } else {
+                boxEl.className = "p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors";
+                countEl.className = "font-display text-xl font-bold text-slate-900";
+                statusEl.textContent = wordCount === 0 ? "words" : `${100 - wordCount} more to target`;
+                statusEl.className = "text-xs font-semibold text-slate-500";
+            }
+
+            // Detect Target Vocabulary (including inflections)
+            const lowerText = text.toLowerCase();
+            const detectedWords = [];
+
+            VOCABULARY.forEach(item => {
+                const found = item.stems.some(stem => {
+                    const regex = new RegExp(`\\b${stem}\\b`, 'i');
+                    return regex.test(lowerText);
+                });
+                if (found) {
+                    detectedWords.push(item.word);
+                }
+            });
+
+            // Update Vocab Used UI
+            const vocabCountEl = document.getElementById('live-vocab-count');
+            const vocabBoxEl = document.getElementById('vocab-used-box');
+            const chipsContainer = document.getElementById('detected-words-container');
+
+            vocabCountEl.textContent = detectedWords.length;
+
+            if (detectedWords.length >= 6) {
+                vocabBoxEl.className = "p-3 rounded-xl bg-emerald-50 border border-emerald-300 transition-colors";
+                vocabCountEl.className = "font-display text-xl font-bold text-emerald-800";
+            } else {
+                vocabBoxEl.className = "p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors";
+                vocabCountEl.className = "font-display text-xl font-bold text-forest-700";
+            }
+
+            if (detectedWords.length === 0) {
+                chipsContainer.innerHTML = `<span class="text-xs text-slate-400 italic">No target words detected yet...</span>`;
+            } else {
+                chipsContainer.innerHTML = detectedWords.map(w => `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-forest-100 text-forest-800 border border-forest-300 text-xs font-semibold">
+                        ✓ ${w}
+                    </span>
+                `).join('');
+            }
+        }
+
+        function copyWritingText() {
+            const textarea = document.getElementById('writing-input');
+            if (!textarea.value.trim()) {
+                showToast("Nothing to copy yet — write a few sentences first!");
+                return;
+            }
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast("Paragraph copied to clipboard!");
+            } catch (err) {
+                showToast("Unable to copy text.");
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        function clearWritingText() {
+            document.getElementById('writing-input').value = '';
+            analyzeWriting();
+        }
+
+        // ==========================================
+        // 11. TOAST HELPER & INIT
+        // ==========================================
+        let toastTimeout;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVocabDeck();
+            renderTask1();
+            renderTask2();
+            renderTask3();
+            renderSpeakingChecklist();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
